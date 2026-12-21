@@ -5,177 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAMILY Academy</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f5ff;
-  color: #20264b;
-}
-header {
-  background: linear-gradient(135deg,#172c75,#4268df);
-  color: white;
-  padding: 30px 15px;
-  text-align: center;
-}
-.logo {
-  font-size: 48px;
-}
-header h1 {
-  margin: 10px 0;
-}
-header p {
-  margin: 5px;
-}
-nav {
-  background: white;
-  padding: 14px;
-  text-align: center;
-}
-nav a {
-  color: #2545a0;
-  text-decoration: none;
-  margin: 8px;
-  font-weight: bold;
-}
-main {
-  padding: 20px;
-  max-width: 800px;
-  margin: auto;
-}
-.welcome {
-  text-align: center;
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 22px;
-  margin: 15px 0;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #00000010;
-}
-.card h3 {
-  color: #2545a0;
-}
-button {
-  background: #3159c9;
-  color: white;
-  border: 0;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-size: 15px;
-}
-footer {
-  background: #172c75;
-  color: white;
-  text-align: center;
-  padding: 22px;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#e96c9e;--light:#fff0f6;--dark:#642b46}
+body{font-family:Arial,sans-serif;background:#fff8fb;color:#382532;padding-bottom:85px}
+header{background:linear-gradient(135deg,#e96c9e,#f6a9c7);color:white;padding:25px 18px 30px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:white;color:#d84d85;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:22px;font-weight:bold}
+header h1{font-size:23px}
+header p{font-size:12px;margin-top:5px}
+.welcome{margin-top:25px;font-size:23px;font-weight:bold}
+.welcome small{display:block;font-size:13px;font-weight:normal;margin-top:8px}
+.container{padding:20px 16px}
+.section-title{font-size:19px;color:var(--dark);margin:22px 0 13px}
+.search{width:100%;padding:14px;border:1px solid #f1c5d7;border-radius:12px;font-size:15px;background:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:white;border:1px solid #f7d7e4;border-radius:16px;padding:17px 12px;box-shadow:0 3px 12px #eac6d433}
+.tile .emoji{font-size:27px}
+.tile h3{font-size:15px;color:var(--dark);margin-top:10px}
+.tile p{font-size:12px;color:#866b79;margin-top:5px}
+.hero{background:var(--light);padding:18px;border-radius:17px;border:1px solid #f5c8da}
+.hero h3{color:#b33f72;margin-bottom:8px}
+.hero p{font-size:13px;line-height:1.6}
+.card{background:white;padding:16px;border-radius:15px;border:1px solid #f4d6e2;margin-bottom:12px}
+.card h3{color:var(--dark);font-size:16px;margin-bottom:7px}
+.card p{font-size:13px;color:#826d78;line-height:1.5}
+.action{background:var(--pink);color:white;border:0;padding:10px 16px;border-radius:10px;margin-top:12px;font-weight:bold}
+.action:active{opacity:.8}
+nav{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid #f0d4e0;display:flex;justify-content:space-around;padding:10px 3px;z-index:5}
+nav button{border:0;background:none;color:#826b78;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button span{font-size:21px}
+nav button.active{color:#d94d87;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+input{font:inherit}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:white;border-radius:18px;padding:22px;width:100%;max-width:360px}
+.modal-box h2{color:var(--dark);margin-bottom:15px}
+.modal-box input{width:100%;padding:12px;margin:7px 0;border:1px solid #e9c6d5;border-radius:9px}
+.close{float:right;border:0;background:none;font-size:22px}
+footer{text-align:center;color:#a18b96;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">👨‍👩‍👧‍👦</div>
-  <h1>FAMILY Academy</h1>
-  <p>Learn Today, Lead Tomorrow!</p>
+ <div class="brand">
+  <div class="logo">FA</div>
+  <div>
+   <h1>FAMILY Academy</h1>
+   <p>Learn • Grow • Succeed</p>
+  </div>
+ </div>
+ <div class="welcome">
+  Welcome to FAMILY Academy!
+  <small>Your learning journey starts here ❤️</small>
+ </div>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#courses">Courses</a>
-  <a href="#family">Family</a>
-  <a href="#about">About</a>
-</nav>
+<main class="container">
 
-<main>
-<section class="welcome" id="home">
-  <h2>Welcome to FAMILY Academy</h2>
-  <p>Your Education & Motivation Platform</p>
-  <button onclick="document.getElementById('courses').scrollIntoView()">Explore Courses</button>
+<section id="home" class="page active">
+ <input class="search" id="search" placeholder="🔍 Search courses..." oninput="searchCourses()">
+
+ <div class="section-title">Explore Your Academy</div>
+ <div class="grid">
+  <div class="tile" onclick="showPage('courses')"><div class="emoji">📚</div><h3>All Courses</h3><p>Explore learning courses</p></div>
+  <div class="tile" onclick="showPage('mycourses')"><div class="emoji">🎓</div><h3>My Courses</h3><p>Your enrolled courses</p></div>
+  <div class="tile" onclick="showPage('tests')"><div class="emoji">📝</div><h3>Test Series</h3><p>Practice and improve</p></div>
+  <div class="tile" onclick="showPage('videos')"><div class="emoji">▶️</div><h3>Learning Videos</h3><p>Watch and learn</p></div>
+ </div>
+
+ <div class="section-title">Welcome Message</div>
+ <div class="hero">
+  <h3>🌸 Learn Something New Every Day</h3>
+  <p>Welcome to FAMILY Academy, your education and motivation platform. Learn new skills and move towards your dreams.</p>
+ </div>
+
+ <div class="section-title">Our Special Features</div>
+ <div class="card"><h3>💡 Motivation</h3><p>Stay inspired. Work hard and believe in yourself.</p><button class="action" onclick="showPage('motivation')">Explore</button></div>
+ <div class="card"><h3>👤 Student Account</h3><p>Login or create your student account.</p><button class="action" onclick="openLogin()">Login / Signup</button></div>
 </section>
 
-<section id="courses">
-  <h2>📚 Our Courses</h2>
-  <div class="card">
-    <h3>📖 Education</h3>
-    <p>Learn something new every day.</p>
-  </div>
-  <div class="card">
-    <h3>💡 Motivation</h3>
-    <p>Never give up. Keep moving forward!</p>
-  </div>
-  <div class="card">
-    <h3>🎥 Our Videos</h3>
-    <p>Learning videos coming soon!</p>
-    <div class="card">
-  <h3>📚 Educational Videos</h3>
-  <p>Learn new subjects with educational videos.</p>
-  <button>Explore Videos</button>
-</div>
-
-<div class="card">
-  <h3>💻 Computer Learning</h3>
-  <p>Learn computer skills step by step.</p>
-  <button>Explore Videos</button>
-</div>
-
-<div class="card">
-  <h3>🚀 Technology Videos</h3>
-  <p>Discover new technology and digital skills.</p>
-  <button>Explore Videos</button>
-</div>
-
-<div class="card">
-  <h3>🌟 Motivational Videos</h3>
-  <p>Get inspired and achieve your goals.</p>
-  <button>Explore Videos</button>
-</div>
-  </div>
+<section id="courses" class="page">
+ <h2 class="section-title">📚 All Courses</h2>
+ <div id="courseList">
+  <div class="card course"><h3>📖 Course 1</h3><p>New learning course coming soon.</p><button class="action" onclick="comingSoon()">View Course</button></div>
+  <div class="card course"><h3>📘 Course 2</h3><p>New learning course coming soon.</p><button class="action" onclick="comingSoon()">View Course</button></div>
+  <div class="card course"><h3>🎓 Special Course</h3><p>Special classes coming soon.</p><button class="action" onclick="comingSoon()">View Course</button></div>
+ </div>
 </section>
 
-<section id="family">
-  <h2>❤️ Our Family</h2>
-  <div class="card">
-    <h3>Family Members</h3>
-    <p>Our family, our strength, our pride.</p>
-    <p>Family photos coming soon!</p>
-  </div>
+<section id="mycourses" class="page">
+ <h2 class="section-title">🎓 My Courses</h2>
+ <div class="hero"><h3>Your Learning Space</h3><p>Your enrolled courses will appear here after student login and enrollment system is connected.</p></div>
+ <div class="card"><h3>📚 No enrolled courses yet</h3><p>Explore our courses to start your journey.</p><button class="action" onclick="showPage('courses')">Explore Courses</button></div>
 </section>
 
-<section id="about">
-  <h2>About FAMILY Academy</h2>
-  <div class="card">
-    <p>FAMILY Academy is a platform for education, learning and motivation.</p>
-  </div>
+<section id="tests" class="page">
+ <h2 class="section-title">📝 Test Series</h2>
+ <div class="card"><h3>Practice Test 1</h3><p>Test series coming soon.</p><button class="action" onclick="comingSoon()">Start Test</button></div>
+ <div class="card"><h3>Practice Test 2</h3><p>Improve your knowledge with practice.</p><button class="action" onclick="comingSoon()">Start Test</button></div>
 </section>
+
+<section id="videos" class="page">
+ <h2 class="section-title">▶️ Learning Videos</h2>
+ <div class="card"><h3>📺 Education Videos</h3><p>Learning videos coming soon.</p></div>
+ <div class="card"><h3>🎬 Video Classes</h3><p>Our original video lessons will appear here.</p></div>
+</section>
+
+<section id="motivation" class="page">
+ <h2 class="section-title">💡 Motivation</h2>
+ <div class="hero"><h3>Believe in Yourself!</h3><p>Every small step takes you closer to your big dream. Keep learning, keep growing and never give up.</p></div>
+ <div class="card"><h3>🌟 Today's Thought</h3><p>Success comes from hard work, patience and consistency.</p></div>
+</section>
+
+<section id="profile" class="page">
+ <h2 class="section-title">👤 Student Profile</h2>
+ <div class="card">
+  <h3>Welcome, Student!</h3>
+  <p>Login to access your student profile and learning features.</p>
+  <button class="action" onclick="openLogin()">Login / Signup</button>
+ </div>
+</section>
+
 </main>
 
-<footer>
-  <h3>FAMILY Academy ❤️</h3>
-  <p>Learn Today, Lead Tomorrow!</p>
-</footer>
+<footer>© 2026 FAMILY Academy | Learn • Grow • Succeed</footer>
 
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Home</button>
+ <button data-page="courses" onclick="showPage('courses')"><span>📚</span>Courses</button>
+ <button data-page="mycourses" onclick="showPage('mycourses')"><span>🎓</span>My Courses</button>
+ <button data-page="tests" onclick="showPage('tests')"><span>📝</span>Tests</button>
+ <button data-page="profile" onclick="showPage('profile')"><span>👤</span>Profile</button>
+</nav>
+
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeLogin()">×</button>
+  <h2>Student Login</h2>
+  <p>Student account feature will be connected with Firebase.</p>
+  <input type="email" placeholder="Email address">
+  <input type="password" placeholder="Password">
+  <button class="action" onclick="comingSoon()">Login</button>
+  <button class="action" onclick="comingSoon()">Create Account</button>
+ </div>
+</div>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+function openLogin(){document.getElementById('loginModal').classList.add('show')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+function comingSoon(){alert('Coming Soon! FAMILY Academy is preparing this feature.')}
+function searchCourses(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.course').forEach(c=>{
+ c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+ });
+}
+</script>
 </body>
 </html>
-<div class="card">
-  <h3>💻 Technology</h3>
-  <p>Learn modern technology and digital skills.</p>
-</div>
-
-<div class="card">
-  <h3>🖥️ Computer Skills</h3>
-  <p>Learn computer basics and practical skills.</p>
-</div>
-
-<div class="card">
-  <h3>🌍 General Knowledge</h3>
-  <p>Improve your knowledge about the world.</p>
-</div>
-
-<div class="card">
-  <h3>📝 Quiz & Test</h3>
-  <p>Practice questions and test your knowledge.</p>
-</div>
