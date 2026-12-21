@@ -5,57 +5,135 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAMILY Academy</title>
 <style>
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f8ff;
-  color: #172554;
+  background: #f2f5ff;
+  color: #20264b;
 }
 header {
-  background: #0756b5;
+  background: linear-gradient(135deg,#172c75,#4268df);
   color: white;
-  padding: 25px;
+  padding: 30px 15px;
   text-align: center;
+}
+.logo {
+  font-size: 48px;
+}
+header h1 {
+  margin: 10px 0;
+}
+header p {
+  margin: 5px;
+}
+nav {
+  background: white;
+  padding: 14px;
+  text-align: center;
+}
+nav a {
+  color: #2545a0;
+  text-decoration: none;
+  margin: 8px;
+  font-weight: bold;
 }
 main {
   padding: 20px;
+  max-width: 800px;
+  margin: auto;
+}
+.welcome {
   text-align: center;
+  padding: 20px;
 }
 .card {
   background: white;
-  padding: 20px;
+  padding: 22px;
   margin: 15px 0;
-  border-radius: 12px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000010;
+}
+.card h3 {
+  color: #2545a0;
 }
 button {
-  background: #0756b5;
+  background: #3159c9;
   color: white;
   border: 0;
   padding: 12px 22px;
   border-radius: 8px;
+  font-size: 15px;
+}
+footer {
+  background: #172c75;
+  color: white;
+  text-align: center;
+  padding: 22px;
 }
 </style>
 </head>
 <body>
+
 <header>
-<h1>FAMILY Academy</h1>
-<p>Learn Today, Lead Tomorrow</p>
+  <div class="logo">👨‍👩‍👧‍👦</div>
+  <h1>FAMILY Academy</h1>
+  <p>Learn Today, Lead Tomorrow!</p>
 </header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#courses">Courses</a>
+  <a href="#family">Family</a>
+  <a href="#about">About</a>
+</nav>
+
 <main>
-<h2>Welcome to FAMILY Academy</h2>
-<p>Your Education & Motivation Platform</p>
-<div class="card">
-<h3>📚 Education</h3>
-<p>Learn something new every day.</p>
-</div>
-<div class="card">
-<h3>🔥 Motivation</h3>
-<p>Never Give Up. Keep Moving Forward!</p>
-</div>
-<div class="card">
-<h3>🎥 Our Videos</h3>
-<p>Learning videos coming soon!</p>
-</div>
+<section class="welcome" id="home">
+  <h2>Welcome to FAMILY Academy</h2>
+  <p>Your Education & Motivation Platform</p>
+  <button onclick="document.getElementById('courses').scrollIntoView()">Explore Courses</button>
+</section>
+
+<section id="courses">
+  <h2>📚 Our Courses</h2>
+  <div class="card">
+    <h3>📖 Education</h3>
+    <p>Learn something new every day.</p>
+  </div>
+  <div class="card">
+    <h3>💡 Motivation</h3>
+    <p>Never give up. Keep moving forward!</p>
+  </div>
+  <div class="card">
+    <h3>🎥 Our Videos</h3>
+    <p>Learning videos coming soon!</p>
+  </div>
+</section>
+
+<section id="family">
+  <h2>❤️ Our Family</h2>
+  <div class="card">
+    <h3>Family Members</h3>
+    <p>Our family, our strength, our pride.</p>
+    <p>Family photos coming soon!</p>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About FAMILY Academy</h2>
+  <div class="card">
+    <p>FAMILY Academy is a platform for education, learning and motivation.</p>
+  </div>
+</section>
 </main>
+
+<footer>
+  <h3>FAMILY Academy ❤️</h3>
+  <p>Learn Today, Lead Tomorrow!</p>
+</footer>
+
 </body>
 </html>
