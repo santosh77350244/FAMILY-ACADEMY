@@ -432,6 +432,28 @@ function demoLogin(event) {
   alert("Firebase login/signup will be connected in the next step.");
 }
 </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyB3pqV7hFhI0q-UHJ-hHd5IZaa-jmRD6og",
+    authDomain: "family-academy-583f4.firebaseapp.com",
+    projectId: "family-academy-583f4",
+    storageBucket: "family-academy-583f4.firebasestorage.app",
+    messagingSenderId: "251263698934",
+    appId: "1:251263698934:web:ed2ca08920a7a7098ae9d7",
+    measurementId: "G-068985D88R"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 </html>
