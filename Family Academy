@@ -171,7 +171,7 @@ return;
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
   await updateProfile(result.user,{displayName:name});
-  await setDoc(doc(db,"users",result.user.uid),{name,email,createdAt:serverTimestamp()});
+  await setDoc(doc(db,"Students",result.user.uid),{name,email,createdAt:serverTimestamp()});
   status("Account created successfully!");
  }catch(e){status(e.message);}
 };
@@ -205,7 +205,7 @@ onAuthStateChanged(auth,async user=>{
 function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function loadCourses(){
  try{
-  const snap=await getDocs(collection(db,"courses"));
+  const snap=await getDocs(collection(db,"Courses"));
   el("courseList").innerHTML="";
   if(snap.empty){el("courseList").innerHTML='<div class="empty">Courses will be added soon.</div>';return;}
   snap.forEach(d=>{
@@ -220,7 +220,7 @@ async function loadCourses(){
 async function enroll(courseId){
  if(!auth.currentUser){openAuth();return;}
  try{
-  await setDoc(doc(db,"users",auth.currentUser.uid,"enrollments",courseId),{courseId,enrolledAt:serverTimestamp()});
+  await setDoc(doc(db,"Students",auth.currentUser.uid,"enrollments",courseId),{courseId,enrolledAt:serverTimestamp()});
   alert("Course added to My Courses!");
   await loadMyCourses();
  }catch(e){alert("Could not enroll: "+e.message);}
@@ -228,11 +228,11 @@ async function enroll(courseId){
 async function loadMyCourses(){
  if(!auth.currentUser)return;
  try{
-  const snap=await getDocs(collection(db,"users",auth.currentUser.uid,"enrollments"));
+  const snap=await getDocs(collection(db,"Students",auth.currentUser.uid,"enrollments"));
   el("myCourseList").innerHTML="";
   if(snap.empty){el("myCourseList").innerHTML='<div class="empty">You have not enrolled in any courses yet.</div>';return;}
   for(const enrollment of snap.docs){
-   const courseSnap=await getDocs(collection(db,"courses"));
+   const courseSnap=await getDocs(collection(db,"Courses"));
    const found=courseSnap.docs.find(d=>d.id===enrollment.id);
    if(found){const c=found.data();const card=document.createElement("div");card.className="card";card.innerHTML=`<h3>${safeText(c.title)}</h3><p>${safeText(c.description)}</p>`;el("myCourseList").appendChild(card);}
   }
@@ -249,7 +249,7 @@ function youtubeEmbed(url){
 }
 async function loadVideos(){
  try{
-  const snap=await getDocs(collection(db,"videos"));
+  const snap=await getDocs(collection(db,"Video"));
   const learning=[],motivation=[];
   snap.forEach(d=>{const v=d.data();(v.type==="motivation"?motivation:learning).push(v);});
   renderVideos("learningList",learning);renderVideos("motivationList",motivation);
@@ -278,7 +278,7 @@ window.addVideo=async()=>{
  if(!isAdmin()){alert("Admin access required.");return;}
  const title=el("videoTitle").value.trim(),url=el("videoUrl").value.trim(),duration=el("videoDuration").value.trim(),type=el("videoType").value;
  if(!title||!youtubeEmbed(url)){el("adminStatus").textContent="Enter a title and valid YouTube video URL.";return;}
- try{await addDoc(collection(db,"videos"),{title,url,duration,type,createdAt:serverTimestamp()});el("videoTitle").value="";el("videoUrl").value="";el("videoDuration").value="";el("adminStatus").textContent="Video added.";await loadVideos();}
+ try{await addDoc(collection(db,"Video"),{title,url,duration,type,createdAt:serverTimestamp()});el("videoTitle").value="";el("videoUrl").value="";el("videoDuration").value="";el("adminStatus").textContent="Video added.";await loadVideos();}
  catch(e){el("adminStatus").textContent="Error: "+e.message;}
 };
 await loadCourses();
