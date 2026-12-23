@@ -164,7 +164,10 @@ window.signup=async()=>{
  const name=el("studentName").value.trim();
  const email=el("studentEmail").value.trim();
  const password=el("studentPassword").value;
- if(!name||!email||password.length<6){status("Enter your name, email and a password of at least 6 characters.");return;}
+ if(!name||!email||password.length<6){
+status("Enter your name, email and a password of at least 6 characters.");
+return;
+}
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
   await updateProfile(result.user,{displayName:name});
