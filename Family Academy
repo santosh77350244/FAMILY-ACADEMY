@@ -461,6 +461,35 @@ import {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const analytics = getAnalytics(app);
+  window.demoLogin = async function(event) {
+  event.preventDefault();
+
+  const form = event.target;
+  const inputs = form.querySelectorAll("input");
+
+  const name = inputs[0].value.trim();
+  const email = inputs[1].value.trim();
+  const password = inputs[2].value;
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    alert("Student Signup Successful! Welcome " + name);
+
+    form.reset();
+
+  } catch (error) {
+    alert(error.message);
+  }
+};
 </script>
 </body>
 </html>
