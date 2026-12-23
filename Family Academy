@@ -401,7 +401,7 @@ footer {
     <button class="close" onclick="closeLogin()">×</button>
     <h2>Student Login / Signup</h2>
 
-    <form onsubmit="demoLogin(event)">
+    <form onsubmit="window.demoLogin(event)">
       <input type="text" placeholder="Student Name" required>
       <input type="email" placeholder="Email Address" required>
       <input type="password" placeholder="Password" required>
