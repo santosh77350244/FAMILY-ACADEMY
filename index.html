@@ -200,6 +200,28 @@ footer{text-align:center;color:#a18b96;font-size:12px;padding:20px}
  </div>
 </div>
 
+ <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyB3pqV7hFhI0q-UHJ-hHd5IZaa-jmRD6og",
+  authDomain: "family-academy-583f4.firebaseapp.com",
+  projectId: "family-academy-583f4",
+  storageBucket: "family-academy-583f4.firebasestorage.app",
+  messagingSenderId: "251263698934",
+  appId: "1:251263698934:web:ed2ca08920a7a7098ae9d7",
+  measurementId: "G-068985D88R"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+</script>
+
 <script>
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
