@@ -273,6 +273,8 @@ async function signup() {
 }
 
 
+
+
 // STUDENT LOGIN
 async function login() {
   const email = document.getElementById("studentEmail").value.trim();
@@ -284,7 +286,19 @@ async function login() {
   }
 
   try {
-    await auth.signInWithEmailAndPassword(email, password);
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    const studentRef = db.collection("Students").doc(result.user.uid);
+    const studentDoc = await studentRef.get();
+
+    // Create profile only if it does not exist
+    if (!studentDoc.exists) {
+      await studentRef.set({
+        Name: result.user.displayName || "Student",
+        email: result.user.email,
+        role: "student"
+      });
+    }
 
     alert("Login successful! Welcome back.");
     closeLogin();
