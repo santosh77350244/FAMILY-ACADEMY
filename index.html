@@ -229,6 +229,71 @@ function showPage(id){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  window.scrollTo(0,0);
 }
+ // STUDENT SIGNUP
+async function signup() {
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+
+  if (!name || !email || !password) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters.");
+    return;
+  }
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(email, password);
+
+    await result.user.updateProfile({
+      displayName: name
+    });
+
+    try {
+      await db.collection("Students").doc(result.user.uid).set({
+        Name: name,
+        email: email,
+        role: "student"
+      });
+    } catch (error) {
+      alert("Account created, but student profile could not be saved. " + error.message);
+      return;
+    }
+
+    alert("Signup successful! Welcome to FAMILY Academy.");
+    closeLogin();
+    showPage("profile");
+
+  } catch (error) {
+    alert("Signup Error: " + error.message);
+  }
+}
+
+
+// STUDENT LOGIN
+async function login() {
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password.");
+    return;
+  }
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+
+    alert("Login successful! Welcome back.");
+    closeLogin();
+    showPage("profile");
+
+  } catch (error) {
+    alert("Login Error: " + error.message);
+  }
+}
 function openLogin(){document.getElementById('loginModal').classList.add('show')}
 function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
 function comingSoon(){alert('Coming Soon! FAMILY Academy is preparing this feature.')}
