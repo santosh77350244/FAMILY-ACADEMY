@@ -316,8 +316,9 @@ async function signup() {
 
 
 // STUDENT LOGIN
+// ADMIN AND STUDENT LOGIN
 async function login() {
-  const email = document.getElementById("studentEmail").value.trim();
+  const email = document.getElementById("studentEmail").value.trim().toLowerCase();
   const password = document.getElementById("studentPassword").value;
 
   if (!email || !password) {
@@ -325,22 +326,36 @@ async function login() {
     return;
   }
 
+  const ADMIN_EMAIL = "santosh77350244@gmail.com";
+
   try {
     const result = await auth.signInWithEmailAndPassword(email, password);
 
+    // ADMIN LOGIN
+    if (result.user.email.toLowerCase() === ADMIN_EMAIL) {
+      alert("Admin Login Successful! Welcome Admin.");
+      closeLogin();
+      showPage("admin");
+      return;
+    }
+
+    // STUDENT LOGIN
     const studentRef = db.collection("Students").doc(result.user.uid);
     const studentDoc = await studentRef.get();
 
-    // Create profile only if it does not exist
     if (!studentDoc.exists) {
       await studentRef.set({
         Name: result.user.displayName || "Student",
         email: result.user.email,
         role: "student"
       });
+    } else if (studentDoc.data().role !== "student") {
+      await auth.signOut();
+      alert("Access denied. Invalid student role.");
+      return;
     }
 
-    alert("Login successful! Welcome back.");
+    alert("Student Login Successful! Welcome back.");
     closeLogin();
     showPage("profile");
 
