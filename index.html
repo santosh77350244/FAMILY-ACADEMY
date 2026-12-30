@@ -279,21 +279,32 @@ const db = firebase.firestore();
 </script>
 
 <script>
-function showPage(id){
+async function showPage(id){
 
-  // ADMIN DASHBOARD SECURITY
+ // ADMIN DASHBOARD SECURITY
   if (id === "admin") {
     const currentUser = auth.currentUser;
 
-    if (
-      !currentUser ||
-      !currentUser.email ||
-      currentUser.email.toLowerCase() !== "santosh77350244@gmail.com"
-    ) {
+    if (!currentUser) {
       alert("Access Denied! Admin Only.");
       return;
     }
+
+    try {
+      const adminDoc = await db.collection("Students")
+        .doc(currentUser.uid).get();
+
+      if (!adminDoc.exists || adminDoc.data().role !== "admin") {
+        alert("Access Denied! Admin Only.");
+        return;
+      }
+
+    } catch (error) {
+      alert("Admin verification failed: " + error.message);
+      return;
+    }
   }
+  
 
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 
