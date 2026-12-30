@@ -264,10 +264,33 @@ const db = firebase.firestore();
 
 <script>
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- window.scrollTo(0,0);
+
+  // ADMIN DASHBOARD SECURITY
+  if (id === "admin") {
+    const currentUser = auth.currentUser;
+
+    if (
+      !currentUser ||
+      !currentUser.email ||
+      currentUser.email.toLowerCase() !== "santosh77350244@gmail.com"
+    ) {
+      alert("Access Denied! Admin Only.");
+      return;
+    }
+  }
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  const page = document.getElementById(id);
+  if (!page) return;
+
+  page.classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>
+    b.classList.toggle('active',b.dataset.page===id)
+  );
+
+  window.scrollTo(0,0);
 }
  // STUDENT SIGNUP
 async function signup() {
