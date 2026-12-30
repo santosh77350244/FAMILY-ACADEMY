@@ -167,12 +167,28 @@ footer{text-align:center;color:#a18b96;font-size:12px;padding:20px}
 </section>
 
 <section id="profile" class="page">
- <h2 class="section-title">👤 Student Profile</h2>
- <div class="card">
-  <h3>Welcome, Student!</h3>
-  <p>Login to access your student profile and learning features.</p>
-  <button class="action" onclick="openLogin()">Login / Signup</button>
- </div>
+  <h2 class="section-title">👤 Student Profile</h2>
+
+  <div class="card">
+    <h3>Welcome, <span id="profileName">Student</span>!</h3>
+    <p>Student Email: <span id="profileEmail">Not logged in</span></p>
+    <p>Your FAMILY Academy learning profile.</p>
+
+    <button
+      class="action"
+      id="profileLoginButton"
+      onclick="openLogin()">
+      Login / Signup
+    </button>
+
+    <button
+      class="action"
+      id="logoutButton"
+      onclick="logout()"
+      style="display:none">
+      Logout
+    </button>
+  </div>
 </section>
 <!-- ADMIN DASHBOARD -->
 <section id="admin" class="page">
@@ -388,6 +404,43 @@ async function login() {
 }
 function openLogin(){document.getElementById('loginModal').classList.add('show')}
 function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+ // UPDATE STUDENT PROFILE
+function updateProfileUI(user) {
+  const nameElement = document.getElementById("profileName");
+  const emailElement = document.getElementById("profileEmail");
+  const loginButton = document.getElementById("profileLoginButton");
+  const logoutButton = document.getElementById("logoutButton");
+
+  if (user) {
+    nameElement.textContent = user.displayName || "Student";
+    emailElement.textContent = user.email || "";
+
+    loginButton.style.display = "none";
+    logoutButton.style.display = "inline-block";
+  } else {
+    nameElement.textContent = "Student";
+    emailElement.textContent = "Not logged in";
+
+    loginButton.style.display = "inline-block";
+    logoutButton.style.display = "none";
+  }
+}
+
+// CHECK LOGIN STATUS
+auth.onAuthStateChanged(function(user) {
+  updateProfileUI(user);
+});
+
+// STUDENT / ADMIN LOGOUT
+async function logout() {
+  try {
+    await auth.signOut();
+    alert("Logout successful!");
+    showPage("profile");
+  } catch (error) {
+    alert("Logout Error: " + error.message);
+  }
+}
 function comingSoon(){alert('Coming Soon! FAMILY Academy is preparing this feature.')}
 function searchCourses(){
  let q=document.getElementById('search').value.toLowerCase();
