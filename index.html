@@ -231,6 +231,41 @@ footer{text-align:center;color:#a18b96;font-size:12px;padding:20px}
   </div>
 
 </section>
+ <!-- UPLOAD VIDEOS PAGE -->
+<section id="uploadVideos" class="page">
+
+  <h2 class="section-title">🎬 Upload Learning Videos</h2>
+
+  <div class="hero">
+    <h3>Upload New Video</h3>
+    <p>Add educational and motivation videos for students.</p>
+
+    <label>Video Title</label>
+    <input
+      type="text"
+      id="videoTitle"
+      placeholder="Enter video title"
+    >
+
+    <label>Video Description</label>
+    <textarea
+      id="videoDescription"
+      placeholder="Enter video description"
+    ></textarea>
+
+    <label>Select Video</label>
+    <input
+      type="file"
+      id="videoFile"
+      accept="video/*"
+    >
+
+    <button class="action" onclick="alert('Next step: Connect Firebase Storage to upload videos.')">
+      Upload Video
+    </button>
+  </div>
+
+</section>
 </main>
 
 <footer>© 2026 FAMILY Academy | Learn • Grow • Succeed</footer>
