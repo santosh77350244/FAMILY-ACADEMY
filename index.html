@@ -365,7 +365,6 @@ async function signup() {
 
 
 
-// STUDENT LOGIN
 // ADMIN AND STUDENT LOGIN
 async function login() {
   const email = document.getElementById("studentEmail").value.trim().toLowerCase();
@@ -376,32 +375,35 @@ async function login() {
     return;
   }
 
-  const ADMIN_EMAIL = "santosh77350244@gmail.com";
-
   try {
     const result = await auth.signInWithEmailAndPassword(email, password);
+    const user = result.user;
 
-    // ADMIN LOGIN
-    if (result.user.email.toLowerCase() === ADMIN_EMAIL) {
+    const studentRef = db.collection("Students").doc(user.uid);
+    let studentDoc = await studentRef.get();
+
+    if (!studentDoc.exists) {
+      await studentRef.set({
+        Name: user.displayName || "Student",
+        email: user.email,
+        role: "student"
+      });
+
+      studentDoc = await studentRef.get();
+    }
+
+    const userRole = studentDoc.data().role;
+
+    if (userRole === "admin") {
       alert("Admin Login Successful! Welcome Admin.");
       closeLogin();
       showPage("admin");
       return;
     }
 
-    // STUDENT LOGIN
-    const studentRef = db.collection("Students").doc(result.user.uid);
-    const studentDoc = await studentRef.get();
-
-    if (!studentDoc.exists) {
-      await studentRef.set({
-        Name: result.user.displayName || "Student",
-        email: result.user.email,
-        role: "student"
-      });
-    } else if (studentDoc.data().role !== "student") {
+    if (userRole !== "student") {
       await auth.signOut();
-      alert("Access denied. Invalid student role.");
+      alert("Access denied. Invalid user role.");
       return;
     }
 
