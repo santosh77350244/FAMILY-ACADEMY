@@ -414,6 +414,7 @@ async function login() {
   try {
     const result = await auth.signInWithEmailAndPassword(email, password);
     const user = result.user;
+   alert("Login UID: " + user.uid);
 
     const studentRef = db.collection("Students").doc(user.uid);
     let studentDoc = await studentRef.get();
