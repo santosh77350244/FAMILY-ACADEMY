@@ -430,6 +430,7 @@ async function login() {
     }
 
     const userRole = studentDoc.data().role;
+   alert("Firestore Role: " + userRole);
 
     if (userRole === "admin") {
       alert("Admin Login Successful! Welcome Admin.");
