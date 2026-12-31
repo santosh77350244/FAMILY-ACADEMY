@@ -429,7 +429,7 @@ async function login() {
       studentDoc = await studentRef.get();
     }
 
-    const userRole = studentDoc.data().role;
+    const userRole = String(studentDoc.data().role || "").trim().toLowerCase();
    alert("Firestore Role: " + userRole);
 
     if (userRole === "admin") {
