@@ -330,7 +330,7 @@ async function showPage(id, userOverride = null){
       const adminDoc = await db.collection("Students")
         .doc(currentUser.uid).get();
 
-      if (!adminDoc.exists || adminDoc.data().role !== "admin") {
+      if (!adminDoc.exists || String(adminDoc.data().role || "").trim().toLowerCase() !== "admin") {
         alert("Access Denied! Admin Only.");
         return;
       }
