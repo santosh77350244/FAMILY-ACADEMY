@@ -315,11 +315,11 @@ const db = firebase.firestore();
 </script>
 
 <script>
-async function showPage(id){
+async function showPage(id, userOverride = null){
 
  // ADMIN DASHBOARD SECURITY
   if (id === "admin") {
-    const currentUser = auth.currentUser;
+    const currentUser = userOverride || auth.currentUser;
 
     if (!currentUser) {
       alert("Access Denied! Admin Only.");
@@ -435,7 +435,7 @@ async function login() {
     if (userRole === "admin") {
       alert("Admin Login Successful! Welcome Admin.");
       closeLogin();
-      showPage("admin");
+      showPage("admin", user);
       return;
     }
 
